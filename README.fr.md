@@ -2,11 +2,18 @@
 
 [Français] | [English](README.md)
 
-Synthetic Data Forge génère des datasets synthétiques qui respectent un contrat de données au format exact de data-contract-studio (version 1.0) : types de colonnes, bornes min/max, bornes de longueur, motifs nommés (email, uuid, téléphone, code postal, dates ISO, URL), valeurs autorisées, unicité et clés primaires, seuils de nullité, contraintes référentielles et règles métier conditionnelles. Le contrat peut être chargé en YAML/JSON ou inféré depuis un CSV d’exemple, et le dataset généré est revalidé contre son propre contrat.
+Synthetic Data Forge génère des datasets synthétiques qui respectent un contrat de données : types de colonnes, bornes min/max, bornes de longueur, motifs nommés (email, uuid, téléphone, code postal, dates ISO, URL), valeurs autorisées, unicité et clés primaires, seuils de nullité, contraintes référentielles et règles métier conditionnelles. Le contrat peut être chargé en YAML/JSON ou inféré depuis un CSV d’exemple, et le dataset généré est revalidé contre son propre contrat.
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)
 ![Streamlit 1.44+](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pandas 2.2+](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)
+![NumPy 1.26+](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=flat&logo=numpy&logoColor=white)
+![PyYAML 6.0.2+](https://img.shields.io/badge/PyYAML-6.0.2%2B-CB171E?style=flat&logo=yaml&logoColor=white)
+![charset-normalizer 3.3.2+](https://img.shields.io/badge/charset--normalizer-3.3.2%2B-4B8BBE?style=flat)
+![pytest 8.0+](https://img.shields.io/badge/pytest-8.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+![pytest-cov 5.0+](https://img.shields.io/badge/pytest--cov-5.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+
+![aperçu](assets/screenshots/aperçu.png)
 
 ## Fonctionnalités
 
@@ -24,10 +31,23 @@ Synthetic Data Forge génère des datasets synthétiques qui respectent un contr
 - Export du CSV synthétique, du dataset JSON et du contrat YAML.
 - Interface commutable entre français et anglais.
 
-## Exécution en local
+## Démo en ligne
+
+Tester l'application en ligne :
+
+<p align="left">
+  <a href="https://synthetic-data-forge.streamlit.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Ouvrir_Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Ouvrir Streamlit Cloud" />
+  </a>
+</p>
+
+## Lancer en local
 
 ```bash
-python -m venv .venv && source .venv/bin/activate  # Windows : .venv\Scripts\activate
+git clone https://github.com/maxin-dac/synthetic-data-forge.git
+cd synthetic-data-forge
+python -m venv .venv
+source .venv/bin/activate        # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -60,15 +80,18 @@ core/
   generator.py          # génération sous graine respectant le contrat
   validation.py         # validation contre le contrat
   io.py                 # lecture CSV (détection encodage/séparateur)
-ui/                     # thème, navigation, composants (partagés suite)
+ui/                     # thème, navigation, composants
 i18n/                   # catalogues FR/EN
 tests/                  # tests unitaires
 ```
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE).
+MIT - voir [LICENSE](LICENSE).
 
 ## Auteur
 
-Fait partie de **La Suite Data** — une famille d’outils d’analyse CSV partageant la même UI/UX et la même architecture.
+Maxime NDACLEU - Data Analyst & BI
+
+![GitHub](https://img.shields.io/badge/GitHub-maxin--dac-181717?style=flat&logo=github&logoColor=white)
+![LinkedIn](https://img.shields.io/badge/LinkedIn-maximendacleu-0A66C2?style=flat&logo=linkedin&logoColor=white)

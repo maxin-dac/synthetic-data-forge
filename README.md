@@ -2,11 +2,18 @@
 
 English | [Français](README.fr.md)
 
-Synthetic Data Forge generates synthetic datasets that respect a data contract in the exact data-contract-studio format (version 1.0): column types, min/max bounds, length bounds, named patterns (email, uuid, phone, postal code, ISO dates, URL), allowed values, uniqueness and primary keys, null thresholds, referential constraints and conditional-required business rules. The contract can be loaded from YAML/JSON or inferred from a sample CSV, and the generated dataset is re-validated against its own contract.
+Synthetic Data Forge generates synthetic datasets that respect a data contract: column types, min/max bounds, length bounds, named patterns (email, uuid, phone, postal code, ISO dates, URL), allowed values, uniqueness and primary keys, null thresholds, referential constraints and conditional-required business rules. The contract can be loaded from YAML/JSON or inferred from a sample CSV, and the generated dataset is re-validated against its own contract.
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)
 ![Streamlit 1.44+](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pandas 2.2+](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)
+![NumPy 1.26+](https://img.shields.io/badge/NumPy-1.26%2B-013243?style=flat&logo=numpy&logoColor=white)
+![PyYAML 6.0.2+](https://img.shields.io/badge/PyYAML-6.0.2%2B-CB171E?style=flat&logo=yaml&logoColor=white)
+![charset-normalizer 3.3.2+](https://img.shields.io/badge/charset--normalizer-3.3.2%2B-4B8BBE?style=flat)
+![pytest 8.0+](https://img.shields.io/badge/pytest-8.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+![pytest-cov 5.0+](https://img.shields.io/badge/pytest--cov-5.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+
+![overview](assets/screenshots/overview.png)
 
 ## Capabilities
 
@@ -24,10 +31,23 @@ Synthetic Data Forge generates synthetic datasets that respect a data contract i
 - Export the synthetic CSV, the dataset JSON and the contract YAML.
 - Switch the interface between French and English.
 
+## Live demo
+
+Try the app online:
+
+<p align="left">
+  <a href="https://synthetic-data-forge.streamlit.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Open_Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open Streamlit Cloud" />
+  </a>
+</p>
+
 ## Run locally
 
 ```bash
-python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+git clone https://github.com/maxin-dac/synthetic-data-forge.git
+cd synthetic-data-forge
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -60,7 +80,7 @@ core/
   generator.py          # seeded generation honoring the contract
   validation.py         # validation against the contract
   io.py                 # CSV reading (encoding/delimiter detection)
-ui/                     # suite-shared theme, nav, components
+ui/                     # theme, nav, components
 i18n/                   # FR/EN catalogs
 tests/                  # unit tests
 ```
@@ -71,4 +91,7 @@ MIT - see [LICENSE](LICENSE).
 
 ## Author
 
-Part of **La Suite Data** - a family of CSV analysis tools sharing the same UI/UX and architecture.
+Maxime NDACLEU - Data Analyst & BI
+
+![GitHub](https://img.shields.io/badge/GitHub-maxin--dac-181717?style=flat&logo=github&logoColor=white)
+![LinkedIn](https://img.shields.io/badge/LinkedIn-maximendacleu-0A66C2?style=flat&logo=linkedin&logoColor=white)
